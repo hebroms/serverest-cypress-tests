@@ -17,7 +17,7 @@ cypress-api:
   image: cypress/base:20
   script:
     - npm ci
-    - npm run test:api
+    - npm run test:API
   artifacts:
     when: always
     paths:

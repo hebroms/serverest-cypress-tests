@@ -35,7 +35,7 @@ stages:
           - task: Npm@1
             inputs:
               command: 'custom'
-              customCommand: 'run test:api'
+              customCommand: 'run test:API'
             displayName: 'Run API tests'
 
           - publish: cypress/screenshots

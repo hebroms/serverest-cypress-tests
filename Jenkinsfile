@@ -23,7 +23,7 @@ pipeline {
         stage('Run API Tests') {
             steps {
                 nodejs(nodeJSInstallationName: "${NODE_VERSION}") {
-                    sh 'npm run test:api'
+                    sh 'npm run test:API'
                 }
             }
             post {

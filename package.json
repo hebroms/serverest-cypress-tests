@@ -1,0 +1,14 @@
+{
+  "name": "serverest-cypress-tests",
+  "version": "1.0.0",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "cypress run --spec 'cypress/e2e/frontend/**/*.cy.js'",
+    "test:api": "cypress run --spec 'cypress/e2e/api/**/*.cy.js'"
+  },
+  "devDependencies": {
+    "cypress": "^15.0.0",
+    "faker-br": "^0.4.1"
+  }
+}

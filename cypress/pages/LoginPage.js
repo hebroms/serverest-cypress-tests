@@ -1,16 +1,19 @@
+import { LoginElements } from '../elements/LoginElements';
+import { Routes } from '../support/routes';
+
 class LoginPage {
   visitar() {
-    cy.visit('/login');
+    cy.visit(Routes.frontend.login);
   }
 
   login(email, senha) {
-    cy.get('[data-testid="email"]').clear().type(email);
-    cy.get('[data-testid="senha"]').clear().type(senha);
-    cy.get('[data-testid="entrar"]').click();
+    cy.get(LoginElements.inputEmail).clear().type(email);
+    cy.get(LoginElements.inputSenha).clear().type(senha);
+    cy.get(LoginElements.botaoEntrar).click();
   }
 
   validarMensagemErro() {
-    cy.contains('Email e/ou senha inválidos').should('be.visible');
+    cy.contains(LoginElements.mensagemErro).should('be.visible');
   }
 }
 

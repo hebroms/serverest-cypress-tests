@@ -1,0 +1,10 @@
+{
+  "reporterEnabled": "spec, cypress-html-reporter",
+  "cypressHtmlReporterReporterOptions": {
+    "reportDir": "cypress/results/html",
+    "charts": true,
+    "pageTitle": "Relatório E2E - ServeRest",
+    "enableVideo": false,
+    "enableScreenshots": false
+  }
+}

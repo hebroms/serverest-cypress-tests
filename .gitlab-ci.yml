@@ -1,0 +1,40 @@
+stages:
+  - test
+
+variables:
+  NPM_CONFIG_CACHE: '$CI_PROJECT_DIR/.npm'
+  CYPRESS_CACHE_FOLDER: '$CI_PROJECT_DIR/cache/Cypress'
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .npm/
+    - node_modules/
+    - cache/Cypress/
+
+cypress-api:
+  stage: test
+  image: cypress/base:20
+  script:
+    - npm ci
+    - npm run test:api
+  artifacts:
+    when: always
+    paths:
+      - cypress/screenshots/
+      - cypress/videos/
+    expire_in: 7 days
+
+cypress-e2e:
+  stage: test
+  image: cypress/base:20
+  script:
+    - npm ci
+    - npm run test:e2e
+  artifacts:
+    when: always
+    paths:
+      - cypress/screenshots/
+      - cypress/videos/
+    expire_in: 7 days
+  allow_failure: true

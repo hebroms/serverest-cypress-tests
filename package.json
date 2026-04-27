@@ -1,14 +1,29 @@
 {
   "name": "serverest-cypress-tests",
   "version": "1.0.0",
+  "description": "Projeto de automação de testes E2E e API para ServeRest usando Cypress",
+  "author": "Hebrom Chaves de Souza <hebromsouza@gmail.com>",
+  "license": "MIT",
   "scripts": {
     "cy:open": "cypress open",
     "cy:run": "cypress run",
     "test:e2e": "cypress run --spec 'cypress/e2e/frontend/**/*.cy.js'",
-    "test:api": "cypress run --spec 'cypress/e2e/api/**/*.cy.js'"
+    "test:API": "cypress run --spec 'cypress/e2e/API/**/*.cy.js'",
+    "test:all": "cypress run --spec 'cypress/e2e/**/*.cy.js'",
+    "test:admin": "cypress run --spec 'cypress/e2e/frontend/admin/**/*.cy.js'",
+    "test:usuario": "cypress run --spec 'cypress/e2e/frontend/usuario/**/*.cy.js'",
+    "test:acesso": "cypress run --spec 'cypress/e2e/frontend/acesso/**/*.cy.js'",
+    "report:mochawesome": "npx mochawesome-report-generator cypress/reports/html/.jsons/mochawesome.json",
+    "report:serve": "npx http-server mochawesome-report -p 8080",
+    "report:junit": "node scripts/generate-html-report.js"
   },
   "devDependencies": {
     "cypress": "^15.0.0",
-    "faker-br": "^0.4.1"
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "cypress-parallel": "^0.15.0",
+    "cypress-plugin-api": "^2.11.2",
+    "faker-br": "^0.4.1",
+    "mocha-junit-reporter": "^2.2.1",
+    "mochawesome-report-generator": "^6.3.2"
   }
 }
